@@ -20,18 +20,25 @@ tgno/
 All files with the same crawl id belong to the same crawl.
 
 **`tgno/records/<date>-<time>-<label>/`**: one folder per crawl, made from the
-crawler's own output:
+crawler's own output. In the reconstructed folders `<date>-<time>` is the
+crawl's start in UTC. Folders written by `./archive publish` use the local time
+of the machine that ran the crawl.
 
 - `crawl-*.yaml` or `*-tgno.yaml`: the crawler's state file. It contains the
   config the crawl ran with, and the list of URLs that were crawled.
 - `pages.jsonl`, `extraPages.jsonl`: every crawled page with title, status code
   and timestamp.
-- `record.json`: label, the commit of [go-archive](https://github.com/gathering/go-archive)
-  that ran the crawl, crawler image, and extra crawler arguments. Records with
-  `"reconstructed": true` were made afterwards for crawls from before this
-  folder existed, from the files that were stored here at the time (git history
-  has the originals). They have the label and commit of this repo, and the
-  crawler version where an old log was available.
+- `record.json`, in one of two forms:
+  - Written by `./archive` in [go-archive](https://github.com/gathering/go-archive):
+    `label`, `config` (the crawl config used), `crawler_image` (the
+    browsertrix-crawler image digest), `tooling_commit` and `tooling_dirty`
+    (the go-archive commit that ran the crawl, and whether it had uncommitted
+    changes), and `extra_args` (extra crawler arguments).
+  - Reconstructed, with `"reconstructed": true`: made afterwards for the crawls
+    from before this folder existed, from the files that were stored here at the
+    time (git history has the originals). `label`, `archive_commit` (the commit
+    of this repo that added the crawl, in full) and `crawler_version` (from the
+    crawl's log).
 
 Indexes, logs, the browser profile and the crawler's other working files are not
 committed. pywb builds its indexes from the WARC files when serving.
@@ -54,7 +61,7 @@ then open http://localhost:8080/tgno/https://www.tg.no/.
 Crawls are made with go-archive:
 
 ```
-./archive crawl --label "tg27 opening"
+./archive crawl --label tg27-opening
 ./archive publish work/<crawl dir>
 ```
 
