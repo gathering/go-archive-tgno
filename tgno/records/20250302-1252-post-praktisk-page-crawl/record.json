@@ -1,5 +1,6 @@
 {
   "label": "post praktisk page crawl",
-  "archive_commit": "8f024be",
+  "archive_commit": "8f024be968f99245c50e510d2066ad3006067261",
+  "crawler_version": "1.3.3",
   "reconstructed": true
 }
